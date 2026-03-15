@@ -1,0 +1,337 @@
+:root {
+    /* لوحة ألوان سينمائية */
+    --bg-color: #15222f; /* أسود سينمائي عميق */
+    --accent-color: #e5a93c; /* ذهبي / برتقالي دافئ */
+    --secondary-color: #008080; /* تيل (Teal) */
+    --text-color: #ffffff;
+    --text-muted: #a0aab2;
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(229, 169, 60, 0.15);
+    --glow-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    --glow-shadow-hover: 0 10px 30px rgba(229, 169, 60, 0.15);
+    --sidebar-width: 250px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative;
+    padding-left: var(--sidebar-width);
+}
+
+.dot-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: radial-gradient(rgba(229, 169, 60, 0.08) 1px, transparent 1px);
+    background-size: 25px 25px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glass-glow {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glow-shadow);
+    transition: all 0.4s ease;
+}
+
+.accent-text {
+    color: var(--accent-color);
+    text-shadow: 0 0 15px rgba(229, 169, 60, 0.4);
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    z-index: 100;
+    border-right: 1px solid var(--glass-border);
+    border-left: none;
+    background: linear-gradient(180deg, rgba(26, 41, 57, 0.9) 0%, rgba(6,8,10,0.95) 100%);
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 3rem;
+    margin-top: 1rem;
+}
+
+.sidebar .logo h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.sidebar .logo p {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sidebar nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar nav a i {
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: var(--accent-color);
+    background: rgba(229, 169, 60, 0.05);
+}
+
+/*  اضافة شعار نرجيلة*/
+
+.custom-icon {
+width: 20px;       /* نفس حجم أيقونات Font Awesome تقريباً */
+    height: 20px;
+    object-fit: contain;
+    margin-left: 12px; /* المسافة التي تفصل الرمز عن النص */
+    
+    /* إذا كان رمزك أسود وتريده ذهبياً مثل البقية، استخدم هذا الفلتر */
+    filter: invert(75%) sepia(50%) saturate(600%) hue-rotate(5deg) brightness(100%) contrast(100%);
+    
+    /* لجعل الرمز في منتصف السطر مع النص */
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* لضمان أن الرابط يوزع العناصر بشكل متساوي */
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar nav a.active::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Main Content */
+.menu-content {
+    padding: 3rem 5%;
+    min-height: 100vh;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+    color: var(--text-color);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    border-radius: 2px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 5rem;
+}
+
+/* ─── Menu Cards (الجديدة بدلاً من الانقلاب) ─── */
+.menu-card {
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card:hover {
+    box-shadow: var(--glow-shadow-hover);
+    border-color: rgba(229, 169, 60, 0.4);
+    transform: translateY(-5px);
+}
+
+.item-img-container {
+position: relative;
+    width: 100%;
+    /* السطر القادم هو الأهم: يجعل الارتفاع مساوياً للعرض تلقائياً */
+    aspect-ratio: 1 / 1; 
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    /* السطر القادم يمنع تشوه الصورة ويقص الزوائد بشكل احترافي */
+    object-fit: cover; 
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.8s ease;
+    filter: brightness(0.85) contrast(1.1) saturate(1.1);
+}
+
+.menu-card:hover .product-img {
+    transform: scale(1.08);
+    filter: brightness(1.05) contrast(1.1) saturate(1.2);
+}
+/*
+.img-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+       background: linear-gradient(to top, #202a33d6 0%, transparent 100%); pointer-events: none;
+}
+*/
+.item-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.item-info h3 {
+    font-size: 1.4rem;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.item-info .desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.item-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 1rem;
+}
+
+.price-tag {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    border-right: 3px solid var(--secondary-color); /* دمج لون التيل هنا */
+    padding-right: 12px;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(6, 8, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    width: 45px;
+    height: 45px;
+    border-radius: 6px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: var(--glow-shadow);
+}
+
+@media (max-width: 900px) {
+    body {
+        padding-left: 0;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.4s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .menu-content {
+        padding-top: 5rem;
+    }
+}
